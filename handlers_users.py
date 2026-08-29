@@ -87,7 +87,7 @@ async def create_zoom_user(ctx, params: CreateUserParams) -> ActionResult:
 
 
 @chat.function(
-    name="update_zoom_user", data_model=ActionResult,
+    name="update_zoom_user", action_type="write",
     description="Update selected fields of an existing Zoom user. Only given fields change.",
 )
 async def update_zoom_user(ctx, params: UpdateUserParams) -> ActionResult:
@@ -108,7 +108,7 @@ async def update_zoom_user(ctx, params: UpdateUserParams) -> ActionResult:
 
 
 @chat.function(
-    name="deactivate_zoom_user", data_model=ActionResult,
+    name="deactivate_zoom_user", action_type="destructive",
     description="Deactivate a Zoom user, freeing their license seat. The user's data is kept -- this does not delete the account.",
 )
 async def deactivate_zoom_user(ctx, params: DeactivateUserParams) -> ActionResult:

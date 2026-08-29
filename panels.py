@@ -46,7 +46,6 @@ def _connect_section(connected: bool, detail: str) -> ui.UINode:
         ui.Form(
             action="connect_zoom",
             submit_label="Verify and connect",
-            full_width=True,
             children=[
                 ui.Stack(direction="v", gap=3, align="stretch", children=[
                     ui.Text("Account ID", variant="caption"),
@@ -61,7 +60,7 @@ def _connect_section(connected: bool, detail: str) -> ui.UINode:
     ])
 
 
-@ext.panel(slot="sidebar")
+@ext.panel("zoom_sidebar", slot="left", title="Zoom", icon="📹")
 async def sidebar(ctx) -> ui.UINode:
     account_id, client_id, client_secret = await _get_creds(ctx)
     connected = bool(account_id and client_id and client_secret)
@@ -82,7 +81,7 @@ async def sidebar(ctx) -> ui.UINode:
     ])
 
 
-@ext.panel(slot="main")
+@ext.panel("zoom_main", slot="center", title="Zoom", icon="📹")
 async def main_panel(ctx) -> ui.UINode:
     account_id, client_id, client_secret = await _get_creds(ctx)
     if not (account_id and client_id and client_secret):

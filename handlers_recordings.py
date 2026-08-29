@@ -77,7 +77,7 @@ async def get_zoom_recording(ctx, params: GetRecordingParams) -> ActionResult:
 
 
 @chat.function(
-    name="delete_zoom_recording", data_model=ActionResult,
+    name="delete_zoom_recording", action_type="destructive",
     description="Permanently delete (or move to trash) a meeting's cloud recording. Cannot be undone once purged from trash.",
 )
 async def delete_zoom_recording(ctx, params: DeleteRecordingParams) -> ActionResult:

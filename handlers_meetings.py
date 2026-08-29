@@ -102,7 +102,7 @@ async def update_meeting(ctx, params: UpdateMeetingParams) -> ActionResult:
 
 
 @chat.function(
-    name="delete_meeting", data_model=None,
+    name="delete_meeting", action_type="destructive",
     description="Permanently delete a Zoom meeting. Cannot be undone.",
 )
 async def delete_meeting(ctx, params: DeleteMeetingParams) -> ActionResult:

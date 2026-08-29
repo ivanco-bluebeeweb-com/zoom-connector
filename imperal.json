@@ -1,0 +1,4949 @@
+{
+  "manifest_schema_version": 3,
+  "sdk_version": "5.13.0",
+  "app_id": "zoom-connector",
+  "version": "0.1.0",
+  "name": "Zoom Connector",
+  "description": "Video meetings and webinars via your own Zoom account -- create/manage meetings and webinars, registrants, users and licenses, cloud recordings, participant/usage reports, groups/roles, and webhooks. Bring-your-own-account (BYOK) via Server-to-Server OAuth: connect your own Zoom account credentials, every call runs against your own account and your own plan.",
+  "icon": "icon.svg",
+  "actions_explicit": true,
+  "system": false,
+  "capabilities": [
+    "zoom:read",
+    "zoom:write"
+  ],
+  "tools": [
+    {
+      "name": "connect_zoom",
+      "description": "Connect your own Zoom account via Server-to-Server OAuth, after checking the credentials actually work. Create a Server-to-Server OAuth app at marketplace.zoom.us (Develop > Build App) to get your Account ID, Client ID, and Client Secret.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "account_id": {
+            "description": "Zoom Account ID from your Server-to-Server OAuth app's detail page",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "client_id": {
+            "description": "Server-to-Server OAuth app's Client ID",
+            "title": "Client Id",
+            "type": "string"
+          },
+          "client_secret": {
+            "description": "Server-to-Server OAuth app's Client Secret",
+            "title": "Client Secret",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "client_id",
+          "client_secret"
+        ],
+        "title": "ConnectZoomParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "title": "ProviderConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "disconnect_zoom",
+      "description": "Disconnect Zoom: deletes the saved Server-to-Server OAuth credentials. Nothing in your Zoom account is changed -- meetings, webinars, recordings, and users all stay exactly as they are; only this connector's access to them stops.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "description": "Explicit empty params model -- V17 disallows untyped handlers.",
+        "properties": {},
+        "title": "NoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "title": "ProviderConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_zoom_connection",
+      "description": "Check whether Zoom is currently connected (does not reveal the saved credentials).",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "description": "Explicit empty params model -- V17 disallows untyped handlers.",
+        "properties": {},
+        "title": "NoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "title": "ProviderConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_zoom_profile",
+      "description": "Read the connected Zoom account's own user profile: email, display name, account id, and plan type.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "description": "Explicit empty params model -- V17 disallows untyped handlers.",
+        "properties": {},
+        "title": "NoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "email": {
+            "default": "",
+            "title": "Email",
+            "type": "string"
+          },
+          "display_name": {
+            "default": "",
+            "title": "Display Name",
+            "type": "string"
+          },
+          "account_id": {
+            "default": "",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "plan_type": {
+            "default": "",
+            "title": "Plan Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "ZoomUserProfile",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "create_meeting",
+      "description": "Create a new Zoom meeting (instant, scheduled, or recurring) under a user.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "default": "me",
+            "description": "Zoom user id/email to create the meeting under, or 'me' for the connected account's own user",
+            "title": "User Id",
+            "type": "string"
+          },
+          "topic": {
+            "description": "Meeting topic/title, e.g. 'Weekly product sync'",
+            "title": "Topic",
+            "type": "string"
+          },
+          "meeting_type": {
+            "default": 2,
+            "description": "1=instant, 2=scheduled, 3=recurring with no fixed time, 8=recurring with fixed time",
+            "title": "Meeting Type",
+            "type": "integer"
+          },
+          "start_time": {
+            "default": "",
+            "description": "ISO 8601 start time, e.g. '2026-09-01T14:00:00Z' (required for scheduled/type 2 and fixed-time recurring/type 8)",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 30,
+            "description": "Meeting duration in minutes",
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "UTC",
+            "description": "Timezone for start_time, e.g. 'America/New_York'",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "password": {
+            "default": "",
+            "description": "Meeting passcode; leave empty to let Zoom generate one",
+            "title": "Password",
+            "type": "string"
+          },
+          "agenda": {
+            "default": "",
+            "description": "Meeting agenda/description shown to invitees",
+            "title": "Agenda",
+            "type": "string"
+          },
+          "waiting_room": {
+            "default": true,
+            "description": "Enable the waiting room",
+            "title": "Waiting Room",
+            "type": "boolean"
+          },
+          "join_before_host": {
+            "default": false,
+            "description": "Allow participants to join before the host",
+            "title": "Join Before Host",
+            "type": "boolean"
+          },
+          "mute_upon_entry": {
+            "default": false,
+            "description": "Mute participants automatically on entry",
+            "title": "Mute Upon Entry",
+            "type": "boolean"
+          },
+          "auto_recording": {
+            "default": "none",
+            "description": "Automatic cloud recording: 'none', 'local', or 'cloud'",
+            "title": "Auto Recording",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "title": "CreateMeetingParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "uuid": {
+            "default": "",
+            "title": "Uuid",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string"
+          },
+          "meeting_type": {
+            "default": 0,
+            "title": "Meeting Type",
+            "type": "integer"
+          },
+          "start_time": {
+            "default": "",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "join_url": {
+            "default": "",
+            "title": "Join Url",
+            "type": "string"
+          },
+          "start_url": {
+            "default": "",
+            "title": "Start Url",
+            "type": "string"
+          },
+          "password": {
+            "default": "",
+            "title": "Password",
+            "type": "string"
+          },
+          "host_id": {
+            "default": "",
+            "title": "Host Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Meeting",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_meeting",
+      "description": "Read one Zoom meeting in full by id.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id",
+            "title": "Meeting Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ],
+        "title": "GetMeetingParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "uuid": {
+            "default": "",
+            "title": "Uuid",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string"
+          },
+          "meeting_type": {
+            "default": 0,
+            "title": "Meeting Type",
+            "type": "integer"
+          },
+          "start_time": {
+            "default": "",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "join_url": {
+            "default": "",
+            "title": "Join Url",
+            "type": "string"
+          },
+          "start_url": {
+            "default": "",
+            "title": "Start Url",
+            "type": "string"
+          },
+          "password": {
+            "default": "",
+            "title": "Password",
+            "type": "string"
+          },
+          "host_id": {
+            "default": "",
+            "title": "Host Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Meeting",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "update_meeting",
+      "description": "Update selected fields of an existing meeting (topic, timing, agenda). Only given fields change.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id, from list_meetings/get_meeting",
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "description": "New topic, if changing",
+            "title": "Topic",
+            "type": "string"
+          },
+          "start_time": {
+            "default": "",
+            "description": "New ISO 8601 start time, if changing",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "description": "New duration in minutes, if changing (0 = leave unchanged)",
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "agenda": {
+            "default": "",
+            "description": "New agenda, if changing",
+            "title": "Agenda",
+            "type": "string"
+          },
+          "password": {
+            "default": "",
+            "description": "New passcode, if changing",
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ],
+        "title": "UpdateMeetingParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "uuid": {
+            "default": "",
+            "title": "Uuid",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string"
+          },
+          "meeting_type": {
+            "default": 0,
+            "title": "Meeting Type",
+            "type": "integer"
+          },
+          "start_time": {
+            "default": "",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "join_url": {
+            "default": "",
+            "title": "Join Url",
+            "type": "string"
+          },
+          "start_url": {
+            "default": "",
+            "title": "Start Url",
+            "type": "string"
+          },
+          "password": {
+            "default": "",
+            "title": "Password",
+            "type": "string"
+          },
+          "host_id": {
+            "default": "",
+            "title": "Host Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Meeting",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "delete_meeting",
+      "description": "Permanently delete a Zoom meeting. Cannot be undone.",
+      "action_type": "destructive",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id to permanently cancel/delete",
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "notify_registrants": {
+            "default": true,
+            "description": "Notify registrants that the meeting was cancelled",
+            "title": "Notify Registrants",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ],
+        "title": "DeleteMeetingParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_meetings",
+      "description": "List meetings for a user, optionally filtered by type (scheduled/live/upcoming).",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "default": "me",
+            "description": "Zoom user id/email whose meetings to list, or 'me'",
+            "title": "User Id",
+            "type": "string"
+          },
+          "meeting_type": {
+            "default": "scheduled",
+            "description": "'scheduled', 'live', or 'upcoming'",
+            "title": "Meeting Type",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token from a previous call's next_page_token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "title": "ListMeetingsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "Meeting": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "uuid": {
+                "default": "",
+                "title": "Uuid",
+                "type": "string"
+              },
+              "topic": {
+                "default": "",
+                "title": "Topic",
+                "type": "string"
+              },
+              "meeting_type": {
+                "default": 0,
+                "title": "Meeting Type",
+                "type": "integer"
+              },
+              "start_time": {
+                "default": "",
+                "title": "Start Time",
+                "type": "string"
+              },
+              "duration_minutes": {
+                "default": 0,
+                "title": "Duration Minutes",
+                "type": "integer"
+              },
+              "timezone": {
+                "default": "",
+                "title": "Timezone",
+                "type": "string"
+              },
+              "join_url": {
+                "default": "",
+                "title": "Join Url",
+                "type": "string"
+              },
+              "start_url": {
+                "default": "",
+                "title": "Start Url",
+                "type": "string"
+              },
+              "password": {
+                "default": "",
+                "title": "Password",
+                "type": "string"
+              },
+              "host_id": {
+                "default": "",
+                "title": "Host Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "Meeting",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Meeting"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[Meeting]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "add_meeting_registrant",
+      "description": "Register a participant for a meeting that has registration enabled.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id (must have registration enabled)",
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "email": {
+            "description": "Registrant's email address",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "description": "Registrant's first name",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "description": "Registrant's last name",
+            "title": "Last Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id",
+          "email",
+          "first_name"
+        ],
+        "title": "AddMeetingRegistrantParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "email": {
+            "default": "",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "default": "",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "title": "Last Name",
+            "type": "string"
+          },
+          "join_url": {
+            "default": "",
+            "title": "Join Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "MeetingRegistrant",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_meeting_registrants",
+      "description": "List registrants for a meeting that has registration enabled.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id",
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "approved",
+            "description": "'pending', 'approved', or 'denied'",
+            "title": "Status",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ],
+        "title": "ListMeetingRegistrantsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "MeetingRegistrant": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "email": {
+                "default": "",
+                "title": "Email",
+                "type": "string"
+              },
+              "first_name": {
+                "default": "",
+                "title": "First Name",
+                "type": "string"
+              },
+              "last_name": {
+                "default": "",
+                "title": "Last Name",
+                "type": "string"
+              },
+              "join_url": {
+                "default": "",
+                "title": "Join Url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "MeetingRegistrant",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/MeetingRegistrant"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[MeetingRegistrant]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_zoom_users",
+      "description": "List users on the connected Zoom account, optionally filtered by status (active/inactive/pending).",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "status": {
+            "default": "active",
+            "description": "'active', 'inactive', or 'pending'",
+            "title": "Status",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "title": "ListUsersParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "ZoomUser": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "email": {
+                "default": "",
+                "title": "Email",
+                "type": "string"
+              },
+              "first_name": {
+                "default": "",
+                "title": "First Name",
+                "type": "string"
+              },
+              "last_name": {
+                "default": "",
+                "title": "Last Name",
+                "type": "string"
+              },
+              "user_type": {
+                "default": 0,
+                "title": "User Type",
+                "type": "integer"
+              },
+              "role_id": {
+                "default": "",
+                "title": "Role Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "ZoomUser",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ZoomUser"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[ZoomUser]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_zoom_user",
+      "description": "Read one Zoom user in full by id or email.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "description": "Zoom user id or email",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "GetUserParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "email": {
+            "default": "",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "default": "",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "title": "Last Name",
+            "type": "string"
+          },
+          "user_type": {
+            "default": 0,
+            "title": "User Type",
+            "type": "integer"
+          },
+          "role_id": {
+            "default": "",
+            "title": "Role Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "ZoomUser",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "create_zoom_user",
+      "description": "Create (invite) a new user on the connected Zoom account.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "email": {
+            "description": "New user's email address",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "description": "New user's first name",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "description": "New user's last name",
+            "title": "Last Name",
+            "type": "string"
+          },
+          "user_type": {
+            "default": 1,
+            "description": "1=Basic, 2=Licensed, 3=On-prem",
+            "title": "User Type",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "email",
+          "first_name"
+        ],
+        "title": "CreateUserParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "email": {
+            "default": "",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "default": "",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "title": "Last Name",
+            "type": "string"
+          },
+          "user_type": {
+            "default": 0,
+            "title": "User Type",
+            "type": "integer"
+          },
+          "role_id": {
+            "default": "",
+            "title": "Role Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "ZoomUser",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "update_zoom_user",
+      "description": "Update selected fields of an existing Zoom user. Only given fields change.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "description": "Zoom user id or email",
+            "title": "User Id",
+            "type": "string"
+          },
+          "first_name": {
+            "default": "",
+            "description": "New first name, if changing",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "description": "New last name, if changing",
+            "title": "Last Name",
+            "type": "string"
+          },
+          "user_type": {
+            "default": 0,
+            "description": "New user type (1/2/3), if changing licensing (0 = leave unchanged)",
+            "title": "User Type",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "UpdateUserParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "deactivate_zoom_user",
+      "description": "Deactivate a Zoom user, freeing their license seat. The user's data is kept -- this does not delete the account.",
+      "action_type": "destructive",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "description": "Zoom user id or email to deactivate",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "DeactivateUserParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "create_webinar",
+      "description": "Create a new Zoom webinar under a user (requires the account to have a webinar license/add-on).",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "default": "me",
+            "description": "Zoom user id/email to host the webinar under, or 'me'",
+            "title": "User Id",
+            "type": "string"
+          },
+          "topic": {
+            "description": "Webinar topic/title",
+            "title": "Topic",
+            "type": "string"
+          },
+          "webinar_type": {
+            "default": 5,
+            "description": "5=webinar, 6=recurring no fixed time, 9=recurring fixed time",
+            "title": "Webinar Type",
+            "type": "integer"
+          },
+          "start_time": {
+            "default": "",
+            "description": "ISO 8601 start time (required for type 5/9)",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 60,
+            "description": "Webinar duration in minutes",
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "UTC",
+            "description": "Timezone for start_time",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "agenda": {
+            "default": "",
+            "description": "Webinar agenda/description",
+            "title": "Agenda",
+            "type": "string"
+          },
+          "password": {
+            "default": "",
+            "description": "Webinar passcode; leave empty to let Zoom generate one",
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "title": "CreateWebinarParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "uuid": {
+            "default": "",
+            "title": "Uuid",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string"
+          },
+          "webinar_type": {
+            "default": 0,
+            "title": "Webinar Type",
+            "type": "integer"
+          },
+          "start_time": {
+            "default": "",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "join_url": {
+            "default": "",
+            "title": "Join Url",
+            "type": "string"
+          },
+          "start_url": {
+            "default": "",
+            "title": "Start Url",
+            "type": "string"
+          },
+          "host_id": {
+            "default": "",
+            "title": "Host Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Webinar",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "update_webinar",
+      "description": "Update selected fields of an existing Zoom webinar. Only given fields change.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id",
+            "title": "Webinar Id",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "description": "New topic, if changing",
+            "title": "Topic",
+            "type": "string"
+          },
+          "start_time": {
+            "default": "",
+            "description": "New ISO 8601 start time, if changing",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "description": "New duration in minutes, if changing (0 = leave unchanged)",
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "agenda": {
+            "default": "",
+            "description": "New agenda, if changing",
+            "title": "Agenda",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webinar_id"
+        ],
+        "title": "UpdateWebinarParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_webinar",
+      "description": "Read one Zoom webinar in full by id.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id",
+            "title": "Webinar Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webinar_id"
+        ],
+        "title": "GetWebinarParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "uuid": {
+            "default": "",
+            "title": "Uuid",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string"
+          },
+          "webinar_type": {
+            "default": 0,
+            "title": "Webinar Type",
+            "type": "integer"
+          },
+          "start_time": {
+            "default": "",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "join_url": {
+            "default": "",
+            "title": "Join Url",
+            "type": "string"
+          },
+          "start_url": {
+            "default": "",
+            "title": "Start Url",
+            "type": "string"
+          },
+          "host_id": {
+            "default": "",
+            "title": "Host Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Webinar",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "delete_webinar",
+      "description": "Permanently cancel/delete a Zoom webinar.",
+      "action_type": "destructive",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id to permanently cancel/delete",
+            "title": "Webinar Id",
+            "type": "string"
+          },
+          "notify_registrants": {
+            "default": true,
+            "description": "Notify registrants that the webinar was cancelled",
+            "title": "Notify Registrants",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "webinar_id"
+        ],
+        "title": "DeleteWebinarParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_webinars",
+      "description": "List webinars scheduled under a Zoom user.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "default": "me",
+            "description": "Zoom user id/email whose webinars to list, or 'me'",
+            "title": "User Id",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "title": "ListWebinarsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "Webinar": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "uuid": {
+                "default": "",
+                "title": "Uuid",
+                "type": "string"
+              },
+              "topic": {
+                "default": "",
+                "title": "Topic",
+                "type": "string"
+              },
+              "webinar_type": {
+                "default": 0,
+                "title": "Webinar Type",
+                "type": "integer"
+              },
+              "start_time": {
+                "default": "",
+                "title": "Start Time",
+                "type": "string"
+              },
+              "duration_minutes": {
+                "default": 0,
+                "title": "Duration Minutes",
+                "type": "integer"
+              },
+              "timezone": {
+                "default": "",
+                "title": "Timezone",
+                "type": "string"
+              },
+              "join_url": {
+                "default": "",
+                "title": "Join Url",
+                "type": "string"
+              },
+              "start_url": {
+                "default": "",
+                "title": "Start Url",
+                "type": "string"
+              },
+              "host_id": {
+                "default": "",
+                "title": "Host Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "Webinar",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Webinar"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[Webinar]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "add_webinar_registrant",
+      "description": "Register a person for a Zoom webinar (if registration is required).",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id",
+            "title": "Webinar Id",
+            "type": "string"
+          },
+          "email": {
+            "description": "Registrant's email address",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "description": "Registrant's first name",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "description": "Registrant's last name",
+            "title": "Last Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webinar_id",
+          "email",
+          "first_name"
+        ],
+        "title": "AddWebinarRegistrantParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "email": {
+            "default": "",
+            "title": "Email",
+            "type": "string"
+          },
+          "first_name": {
+            "default": "",
+            "title": "First Name",
+            "type": "string"
+          },
+          "last_name": {
+            "default": "",
+            "title": "Last Name",
+            "type": "string"
+          },
+          "join_url": {
+            "default": "",
+            "title": "Join Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "WebinarRegistrant",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_webinar_registrants",
+      "description": "List registrants for a Zoom webinar.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id",
+            "title": "Webinar Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "approved",
+            "description": "'pending', 'approved', or 'denied'",
+            "title": "Status",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webinar_id"
+        ],
+        "title": "ListWebinarRegistrantsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "WebinarRegistrant": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "email": {
+                "default": "",
+                "title": "Email",
+                "type": "string"
+              },
+              "first_name": {
+                "default": "",
+                "title": "First Name",
+                "type": "string"
+              },
+              "last_name": {
+                "default": "",
+                "title": "Last Name",
+                "type": "string"
+              },
+              "join_url": {
+                "default": "",
+                "title": "Join Url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "WebinarRegistrant",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/WebinarRegistrant"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[WebinarRegistrant]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "add_webinar_panelist",
+      "description": "Invite a panelist (co-presenter) to a Zoom webinar.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id",
+            "title": "Webinar Id",
+            "type": "string"
+          },
+          "email": {
+            "description": "Panelist's email address",
+            "title": "Email",
+            "type": "string"
+          },
+          "name": {
+            "description": "Panelist's display name",
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webinar_id",
+          "email",
+          "name"
+        ],
+        "title": "AddWebinarPanelistsParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_webinar_panelists",
+      "description": "List panelists invited to a Zoom webinar.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id",
+            "title": "Webinar Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webinar_id"
+        ],
+        "title": "ListWebinarPanelistsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "WebinarPanelist": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "email": {
+                "default": "",
+                "title": "Email",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "virtual_background_id": {
+                "default": "",
+                "title": "Virtual Background Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "WebinarPanelist",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/WebinarPanelist"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[WebinarPanelist]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_zoom_recordings",
+      "description": "List cloud recordings for a user within a date range.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "user_id": {
+            "default": "me",
+            "description": "Zoom user id/email whose recordings to list, or 'me'",
+            "title": "User Id",
+            "type": "string"
+          },
+          "from_date": {
+            "default": "",
+            "description": "Start date filter YYYY-MM-DD, empty for no lower bound",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "default": "",
+            "description": "End date filter YYYY-MM-DD, empty for no upper bound",
+            "title": "To Date",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "title": "ListRecordingsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "Recording": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "uuid": {
+                "default": "",
+                "title": "Uuid",
+                "type": "string"
+              },
+              "meeting_id": {
+                "default": "",
+                "title": "Meeting Id",
+                "type": "string"
+              },
+              "topic": {
+                "default": "",
+                "title": "Topic",
+                "type": "string"
+              },
+              "start_time": {
+                "default": "",
+                "title": "Start Time",
+                "type": "string"
+              },
+              "duration_minutes": {
+                "default": 0,
+                "title": "Duration Minutes",
+                "type": "integer"
+              },
+              "total_size": {
+                "default": 0,
+                "title": "Total Size",
+                "type": "integer"
+              },
+              "recording_count": {
+                "default": 0,
+                "title": "Recording Count",
+                "type": "integer"
+              },
+              "share_url": {
+                "default": "",
+                "title": "Share Url",
+                "type": "string"
+              },
+              "files": {
+                "items": {
+                  "$ref": "#/$defs/RecordingFile"
+                },
+                "title": "Files",
+                "type": "array"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "Recording",
+            "type": "object",
+            "x-sdl": "entity"
+          },
+          "RecordingFile": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "file_type": {
+                "default": "",
+                "title": "File Type",
+                "type": "string"
+              },
+              "file_size": {
+                "default": 0,
+                "title": "File Size",
+                "type": "integer"
+              },
+              "download_url": {
+                "default": "",
+                "title": "Download Url",
+                "type": "string"
+              },
+              "recording_type": {
+                "default": "",
+                "title": "Recording Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "RecordingFile",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Recording"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[Recording]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_zoom_recording",
+      "description": "Read one meeting's cloud recording in full, including every file's download URL, by meeting id or UUID.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id or UUID whose recording to read",
+            "title": "Meeting Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ],
+        "title": "GetRecordingParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "RecordingFile": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "file_type": {
+                "default": "",
+                "title": "File Type",
+                "type": "string"
+              },
+              "file_size": {
+                "default": 0,
+                "title": "File Size",
+                "type": "integer"
+              },
+              "download_url": {
+                "default": "",
+                "title": "Download Url",
+                "type": "string"
+              },
+              "recording_type": {
+                "default": "",
+                "title": "Recording Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "RecordingFile",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "uuid": {
+            "default": "",
+            "title": "Uuid",
+            "type": "string"
+          },
+          "meeting_id": {
+            "default": "",
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string"
+          },
+          "start_time": {
+            "default": "",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 0,
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "total_size": {
+            "default": 0,
+            "title": "Total Size",
+            "type": "integer"
+          },
+          "recording_count": {
+            "default": 0,
+            "title": "Recording Count",
+            "type": "integer"
+          },
+          "share_url": {
+            "default": "",
+            "title": "Share Url",
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/$defs/RecordingFile"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Recording",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "delete_zoom_recording",
+      "description": "Permanently delete (or move to trash) a meeting's cloud recording. Cannot be undone once purged from trash.",
+      "action_type": "destructive",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id or UUID whose recording to delete",
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "recording_id": {
+            "default": "",
+            "description": "Specific recording file id to delete; empty deletes the whole recording set (moves to trash)",
+            "title": "Recording Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ],
+        "title": "DeleteRecordingParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_meeting_participant_report",
+      "description": "Read the participant report for a past meeting -- who joined, when, and for how long.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "meeting_id": {
+            "description": "Zoom meeting id or UUID (past meeting)",
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id"
+        ],
+        "title": "GetMeetingParticipantsReportParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "ReportParticipant": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "email": {
+                "default": "",
+                "title": "Email",
+                "type": "string"
+              },
+              "join_time": {
+                "default": "",
+                "title": "Join Time",
+                "type": "string"
+              },
+              "leave_time": {
+                "default": "",
+                "title": "Leave Time",
+                "type": "string"
+              },
+              "duration_seconds": {
+                "default": 0,
+                "title": "Duration Seconds",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "ReportParticipant",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ReportParticipant"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[ReportParticipant]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_webinar_participant_report",
+      "description": "Read the participant report for a past webinar -- who attended, when, and for how long.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "webinar_id": {
+            "description": "Zoom webinar id or UUID (past webinar)",
+            "title": "Webinar Id",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "webinar_id"
+        ],
+        "title": "GetWebinarParticipantsReportParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "ReportParticipant": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "email": {
+                "default": "",
+                "title": "Email",
+                "type": "string"
+              },
+              "join_time": {
+                "default": "",
+                "title": "Join Time",
+                "type": "string"
+              },
+              "leave_time": {
+                "default": "",
+                "title": "Leave Time",
+                "type": "string"
+              },
+              "duration_seconds": {
+                "default": 0,
+                "title": "Duration Seconds",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "ReportParticipant",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ReportParticipant"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[ReportParticipant]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_usage_report",
+      "description": "Read the account-level daily usage report (meetings hosted, participants, meeting minutes) for a month.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "year": {
+            "description": "Report year, e.g. 2026",
+            "title": "Year",
+            "type": "integer"
+          },
+          "month": {
+            "description": "Report month, 1-12",
+            "title": "Month",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "month"
+        ],
+        "title": "GetUsageReportParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "Canonical base for any SDL entity. Subclasses add domain fields + facets.\n\nRequired: id, title, kind. ``kind`` defaults to the subclass name lowercased.\nAn empty-string ``kind`` is treated as absent and is replaced by the subclass\nname lowercased (e.g. ``Entity(id=1, title=\"X\", kind=\"\").kind == \"entity\"``).\n\nCarries the schema marker ``x-sdl: \"entity\"`` so the platform can detect an\nSDL-typed result from its ``return_schema`` alone. Inherited by subclasses.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "Entity",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_zoom_groups",
+      "description": "List groups configured on the connected Zoom account.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {},
+        "title": "ListGroupsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "Group": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "total_members": {
+                "default": 0,
+                "title": "Total Members",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "Group",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Group"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[Group]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "get_zoom_group",
+      "description": "Read one Zoom group in full by id.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "group_id": {
+            "description": "Zoom group id, from list_groups",
+            "title": "Group Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id"
+        ],
+        "title": "GetGroupParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "total_members": {
+            "default": 0,
+            "title": "Total Members",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "Group",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_zoom_group_members",
+      "description": "List the members of a Zoom group.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "group_id": {
+            "description": "Zoom group id, from list_groups",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "cursor": {
+            "default": "",
+            "description": "Pagination token, empty for first page",
+            "title": "Cursor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id"
+        ],
+        "title": "ListGroupMembersParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "ZoomGroupMember": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "email": {
+                "default": "",
+                "title": "Email",
+                "type": "string"
+              },
+              "first_name": {
+                "default": "",
+                "title": "First Name",
+                "type": "string"
+              },
+              "last_name": {
+                "default": "",
+                "title": "Last Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "ZoomGroupMember",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ZoomGroupMember"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[ZoomGroupMember]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "list_zoom_roles",
+      "description": "List roles configured on the connected Zoom account (built-in and custom).",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {},
+        "title": "ListRolesParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "ZoomRole": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "default": "",
+                "title": "Description",
+                "type": "string"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "total_members": {
+                "default": 0,
+                "title": "Total Members",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "ZoomRole",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ZoomRole"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "EntityList[ZoomRole]",
+        "type": "object",
+        "x-sdl": "entity-list"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    },
+    {
+      "name": "verify_zoom_webhook_signature",
+      "description": "Verify a Zoom webhook payload's x-zm-signature header against your app's Secret Token, so you only trust genuine Zoom events. Also answers the one-time endpoint.url_validation handshake Zoom sends when a webhook URL is first registered.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "secret_token": {
+            "description": "Your webhook's Secret Token, from the app's Feature > Event Subscriptions page in the Zoom Marketplace",
+            "title": "Secret Token",
+            "type": "string"
+          },
+          "plain_token": {
+            "default": "",
+            "description": "The plainToken from an inbound endpoint.url_validation event -- set ONLY this field to answer that one-time handshake",
+            "title": "Plain Token",
+            "type": "string"
+          },
+          "signature_header": {
+            "default": "",
+            "description": "Value of the 'x-zm-signature' header from a real inbound event",
+            "title": "Signature Header",
+            "type": "string"
+          },
+          "timestamp": {
+            "default": "",
+            "description": "Value of the 'x-zm-request-timestamp' header from a real inbound event",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "raw_body": {
+            "default": "",
+            "description": "The exact raw JSON body string of a real inbound event, byte-for-byte as received",
+            "title": "Raw Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "secret_token"
+        ],
+        "title": "VerifyWebhookParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "valid": {
+            "default": false,
+            "title": "Valid",
+            "type": "boolean"
+          },
+          "plain_token": {
+            "default": "",
+            "title": "Plain Token",
+            "type": "string"
+          },
+          "encrypted_token": {
+            "default": "",
+            "title": "Encrypted Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "WebhookVerification",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "zoom-connector"
+    }
+  ],
+  "signals": [],
+  "schedules": [],
+  "required_scopes": [],
+  "icon_size_bytes": 383,
+  "lifecycle": {
+    "on_install": true,
+    "health_check": {
+      "interval_sec": 60
+    }
+  },
+  "lifecycle_hooks": {
+    "on_install": {
+      "signature": "(ctx)"
+    }
+  },
+  "secrets": [
+    {
+      "name": "zoom_account_id",
+      "description": "Your Zoom Account ID, from the Server-to-Server OAuth app's detail page in the Zoom App Marketplace (marketplace.zoom.us > Develop > Build App > Server-to-Server OAuth).",
+      "required": false,
+      "write_mode": "both",
+      "max_bytes": 4096,
+      "scope": "user"
+    },
+    {
+      "name": "zoom_client_id",
+      "description": "Your Server-to-Server OAuth app's Client ID, from the same app detail page.",
+      "required": false,
+      "write_mode": "both",
+      "max_bytes": 4096,
+      "scope": "user"
+    },
+    {
+      "name": "zoom_client_secret",
+      "description": "Your Server-to-Server OAuth app's Client Secret, from the same app detail page.",
+      "required": false,
+      "write_mode": "both",
+      "max_bytes": 4096,
+      "scope": "user"
+    }
+  ],
+  "panels": [
+    {
+      "panel_id": "secrets",
+      "slot": "right",
+      "title": "Secrets",
+      "tree": {},
+      "icon": "KeyRound",
+      "refresh": "manual",
+      "center_overlay": false
+    },
+    {
+      "panel_id": "zoom_sidebar",
+      "slot": "left",
+      "title": "Zoom",
+      "tree": {},
+      "icon": "📹",
+      "refresh": "manual",
+      "center_overlay": false
+    },
+    {
+      "panel_id": "zoom_main",
+      "slot": "center",
+      "title": "Zoom",
+      "tree": {},
+      "icon": "📹",
+      "refresh": "manual",
+      "center_overlay": false
+    },
+    {
+      "panel_id": "zoom_settings",
+      "slot": "center",
+      "title": "Zoom settings",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    }
+  ]
+}

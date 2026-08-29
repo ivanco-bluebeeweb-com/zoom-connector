@@ -74,7 +74,7 @@ async def create_webinar(ctx, params: CreateWebinarParams) -> ActionResult:
 
 
 @chat.function(
-    name="update_webinar", data_model=ActionResult,
+    name="update_webinar", action_type="write",
     description="Update selected fields of an existing Zoom webinar. Only given fields change.",
 )
 async def update_webinar(ctx, params: UpdateWebinarParams) -> ActionResult:
@@ -109,7 +109,7 @@ async def get_webinar(ctx, params: GetWebinarParams) -> ActionResult:
 
 
 @chat.function(
-    name="delete_webinar", data_model=ActionResult,
+    name="delete_webinar", action_type="destructive",
     description="Permanently cancel/delete a Zoom webinar.",
 )
 async def delete_webinar(ctx, params: DeleteWebinarParams) -> ActionResult:
@@ -193,7 +193,7 @@ async def list_webinar_registrants(ctx, params: ListWebinarRegistrantsParams) ->
 
 
 @chat.function(
-    name="add_webinar_panelist", data_model=ActionResult,
+    name="add_webinar_panelist", action_type="write",
     description="Invite a panelist (co-presenter) to a Zoom webinar.",
 )
 async def add_webinar_panelist(ctx, params: AddWebinarPanelistParams) -> ActionResult:
