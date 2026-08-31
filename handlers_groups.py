@@ -42,7 +42,7 @@ async def get_zoom_group(ctx, params: GetGroupParams) -> ActionResult:
     if err:
         return err
     row = await zc.request(ctx, *creds, "GET", f"/groups/{params.group_id}")
-    return ActionResult.success(ZoomGroup(id=row.get("id", ""), name=row.get("name", ""), total_members=int(row.get("total_members", 0) or 0)))
+    return ActionResult.success(ZoomGroup(id=row.get("id", ""), name=row.get("name", ""), total_members=int(row.get("total_members", 0) or 0)), summary="Zoom group retrieved.")
 
 
 @chat.function(

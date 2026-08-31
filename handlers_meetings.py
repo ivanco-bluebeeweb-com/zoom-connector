@@ -74,7 +74,7 @@ async def get_meeting(ctx, params: GetMeetingParams) -> ActionResult:
     if err:
         return err
     row = await zc.request(ctx, *creds, "GET", f"/meetings/{params.meeting_id}")
-    return ActionResult.success(_to_meeting(row))
+    return ActionResult.success(_to_meeting(row), summary="Meeting retrieved.")
 
 
 @chat.function(
